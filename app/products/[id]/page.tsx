@@ -5,6 +5,7 @@ import ProductImage from "@/components/ProductImage";
 import AddToCart from "@/components/AddToCart";
 import ProductCard from "@/components/ProductCard";
 import ReviewForm from "@/components/ReviewForm";
+import CompareButton from "@/components/CompareButton";
 import Stars from "@/components/Stars";
 import { getAllProducts, getProduct, getRelated, getReviews } from "@/lib/products";
 import { FREE_SHIPPING_ABOVE, dateFmt, discountPct, finalPrice, money, saving } from "@/lib/format";
@@ -46,6 +47,7 @@ export default async function ProductPage({ params }: Props) {
           <p className={p.stock === 0 ? "stock out" : p.stock < 15 ? "stock low" : "stock"}>{p.stock === 0 ? "Out of stock" : p.stock < 15 ? `Only ${p.stock} left` : "In stock"}</p>
           <p className="muted small">Delivers in 3–6 business days across India.</p>
           <AddToCart product={p} />
+          <CompareButton key={p.id} product={p} />
         </div>
       </div>
 
