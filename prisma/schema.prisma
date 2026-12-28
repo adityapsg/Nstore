@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          String      @id
+  name        String
+  category    String
+  kind        String
+  color       String
+  price       Int
+  salePrice   Int?
+  rating      Float       @default(0)
+  reviewCount Int         @default(0)
+  stock       Int
+  description String
+  features    String[]
+  sortOrder   Int         @default(0)
+  createdAt   DateTime    @default(now())
+  orderItems  OrderItem[]
+  reviews     Review[]
+}
+
+model Order {
+  id              String      @id @default(cuid())
+  status          OrderStatus @default(PENDING)
+  email           String
+  fullName        String
+  phone           String
+  address         String
+  city            String
+  state           String
+  zip             String
+  country         String      @default("India")
+  subtotal        Int
+  shipping        Int
+  total           Int
+  stripeSessionId String?     @unique
+  paymentIntentId String?
+  paidAt          DateTime?
+  createdAt       DateTime    @default(now())
+  items           OrderItem[]
+
+  @@index([email])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  productId String
+  name      String
+  unitPrice Int
+  qty       Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  author    String
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+}
