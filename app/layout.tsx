@@ -5,6 +5,7 @@ import "./globals.css";
 import Providers from "@/components/Providers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import CompareBar from "@/components/CompareBar";
 import ElevenLabsWidget from "@/components/ElevenLabsWidget";
 
 const font = Manrope({
@@ -60,6 +61,8 @@ export default function RootLayout({
           <main id="main">{children}</main>
 
           <Footer />
+
+          <CompareBar />
 
           {modal}
 

@@ -1,4 +1,5 @@
 import AddToCart from "@/components/AddToCart";
+import CompareButton from "@/components/CompareButton";
 import ProductImage from "@/components/ProductImage";
 import Stars from "@/components/Stars";
 import { getProduct } from "@/lib/products";
@@ -25,6 +26,7 @@ export default async function QuickView({ params }: { params: { id: string } }) 
         </div>
         <p className="desc">{p.description}</p>
         <AddToCart key={p.id} product={p} />
+        <CompareButton key={`compare-${p.id}`} product={p} />
         {/* A plain <a> on purpose: a full load skips interception and opens the real product page. */}
         <p><a className="link" href={`/products/${p.id}`}>View full details and reviews</a></p>
       </div>

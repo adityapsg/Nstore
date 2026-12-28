@@ -2,6 +2,7 @@ import Link from "next/link";
 import ProductImage from "./ProductImage";
 import Stars from "./Stars";
 import WishlistButton from "./WishlistButton";
+import CompareButton from "./CompareButton";
 import type { Product } from "@/lib/types";
 import { discountPct, money } from "@/lib/format";
 
@@ -22,6 +23,7 @@ export default function ProductCard({ p }: { p: Product }) {
           {p.salePrice ? <><b className="sale">{money(p.salePrice)}</b> <s>{money(p.price)}</s></> : <b>{money(p.price)}</b>}
         </div>
         {p.stock === 0 ? <span className="stock out">Out of stock</span> : p.stock < 15 ? <span className="stock low">Only {p.stock} left</span> : null}
+        <CompareButton product={p} />
       </div>
     </article>
   );
