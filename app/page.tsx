@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Hero from "@/components/Hero";
 import ProductCard from "@/components/ProductCard";
 import ProductArt from "@/components/ProductArt";
+import RecentlyViewed from "@/components/RecentlyViewed";
 import { getDeals, getNewArrivals, getTopRated } from "@/lib/products";
 import { FREE_SHIPPING_ABOVE, money, saving } from "@/lib/format";
 import type { Kind } from "@/lib/types";
@@ -70,6 +71,8 @@ export default async function HomePage() {
         <div className="section-head"><div><h2>Top rated</h2><p className="sub">Ranked by rating and number of reviews.</p></div><Link href="/products?sort=rating" className="link">See more</Link></div>
         <Suspense fallback={<GridSkeleton />}><TopRated /></Suspense>
       </section>
+
+      <RecentlyViewed className="wrap section" />
 
       <section className="wrap section">
         <div className="promo">

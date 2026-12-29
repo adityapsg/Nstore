@@ -7,6 +7,8 @@ import ProductCard from "@/components/ProductCard";
 import ReviewForm from "@/components/ReviewForm";
 import CompareButton from "@/components/CompareButton";
 import Stars from "@/components/Stars";
+import TrackView from "@/components/TrackView";
+import RecentlyViewed from "@/components/RecentlyViewed";
 import { getAllProducts, getProduct, getRelated, getReviews } from "@/lib/products";
 import { FREE_SHIPPING_ABOVE, dateFmt, discountPct, finalPrice, money, saving } from "@/lib/format";
 
@@ -32,6 +34,7 @@ export default async function ProductPage({ params }: Props) {
   const d = discountPct(p);
   return (
     <div className="wrap section detail">
+      <TrackView id={p.id} />
       <p className="crumbs"><Link href="/">Home</Link> / <Link href={`/products?category=${p.category}`}>{p.category}</Link> / {p.name}</p>
       <div className="detail-grid">
         <div className="detail-art" style={{ "--tc": p.color } as React.CSSProperties}>{d > 0 && <span className="tag">{d}% off</span>}<ProductImage p={p} sizes="(max-width: 960px) 90vw, 500px" priority /></div>
@@ -77,6 +80,8 @@ export default async function ProductPage({ params }: Props) {
           <div className="grid">{related.map((r) => <ProductCard key={r.id} p={r} />)}</div>
         </section>
       )}
+
+      <RecentlyViewed exclude={p.id} headClassName="toolbar" style={{ marginTop: 48 }} />
     </div>
   );
 }

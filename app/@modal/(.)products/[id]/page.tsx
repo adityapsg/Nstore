@@ -2,6 +2,7 @@ import AddToCart from "@/components/AddToCart";
 import CompareButton from "@/components/CompareButton";
 import ProductImage from "@/components/ProductImage";
 import Stars from "@/components/Stars";
+import TrackView from "@/components/TrackView";
 import { getProduct } from "@/lib/products";
 import { discountPct, money } from "@/lib/format";
 
@@ -14,6 +15,7 @@ export default async function QuickView({ params }: { params: { id: string } }) 
   const d = discountPct(p);
   return (
     <div className="quick-grid">
+      <TrackView key={p.id} id={p.id} />
       <div className="detail-art" style={{ "--tc": p.color } as React.CSSProperties}>
         {d > 0 && <span className="tag">{d}% off</span>}
         <ProductImage p={p} sizes="(max-width: 700px) 80vw, 360px" priority />
